@@ -11,8 +11,17 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('generations', function (Blueprint $table) {
+        Schema::create('add_class_to_terms', function (Blueprint $table) {
             $table->id();
+
+            $table->foreignId('term_id')
+                ->constrained('terms')
+                ->onDelete('cascade');
+
+            $table->foreignId('class_id')
+                ->constrained('classes')
+                ->onDelete('cascade');
+
             $table->timestamps();
         });
     }
@@ -22,6 +31,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('generations');
+        Schema::dropIfExists('add_class_to_terms');
     }
 };
